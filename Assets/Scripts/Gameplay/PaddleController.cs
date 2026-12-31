@@ -25,6 +25,8 @@ public class PaddleController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
+        
         float targetX = transform.position.x;
 
         // 1. Leer teclado (A/D o Flechas)

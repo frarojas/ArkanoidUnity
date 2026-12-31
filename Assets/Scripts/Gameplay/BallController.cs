@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class BallController : MonoBehaviour
@@ -36,6 +37,8 @@ public class BallController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f || _isLaunched) return;
+        
         if (_isLaunched) return;
 
         if (paddle != null)
@@ -43,7 +46,7 @@ public class BallController : MonoBehaviour
 
         bool launchPressed =
             (Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)) ||
-            (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+            (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
 
         if (launchPressed)
             Launch();
