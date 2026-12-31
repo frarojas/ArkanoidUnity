@@ -105,6 +105,7 @@ public class BallController : MonoBehaviour
 
         if (collision.collider.CompareTag("Paddle"))
         {
+            AudioManager.Instance?.PlayPaddleBounce();
             float halfWidth = collision.collider.bounds.size.x * 0.5f;
             float hitOffset = (transform.position.x - collision.transform.position.x) / halfWidth;
             hitOffset = Mathf.Clamp(hitOffset, -1f, 1f);
@@ -115,6 +116,8 @@ public class BallController : MonoBehaviour
         }
         else
         {
+            if (collision.gameObject.layer == LayerMask.NameToLayer("Wall"))
+                AudioManager.Instance?.PlayWallBounce();
             // Acelera muy ligeramente al golpear bloques/paredes
             _currentSpeed = Mathf.Min(_currentSpeed + speedIncrementPerHit, maxSpeed);
         }
